@@ -36,7 +36,7 @@ SITE_URL = "https://dacksylabs.com"
 # Stylesheet and scripts are linked with a fingerprint of their contents (?v=...), so a
 # browser fetches the new file after a deploy instead of pairing new pages with a cached
 # old one. Add a file here when a page starts linking it.
-VERSIONED_ASSETS = ['site.css', 'site.js', 'nav.js']
+VERSIONED_ASSETS = ['site.css', 'nav.js']
 versions = {
     'version_' + name.replace('.', '_'): hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:10]
     for name in VERSIONED_ASSETS

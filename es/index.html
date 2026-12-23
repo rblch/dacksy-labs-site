@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <link rel="alternate" hreflang="en" href="https://dacksylabs.com/index.html">
   <link rel="alternate" hreflang="es" href="https://dacksylabs.com/es/index.html">
   <link rel="alternate" hreflang="de" href="https://dacksylabs.com/de/index.html">
@@ -12,7 +12,8 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/site.css?v=0da4c0c1a3">
+  <link rel="preload" href="../assets/albert-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=f25299b6ec">
   <script src="../assets/nav.js?v=b13046f33d" defer></script>
   <meta name="description" content="Descubre las apps de Dacksy Labs.">
   <title>Dacksy Labs</title>
@@ -34,54 +35,31 @@
     </nav>
   </header>
 
-  <main class="home">
-    <h1 class="sr-only">Dacksy Labs</h1>
-    <h2 class="sr-only" id="projects-title">Proyectos</h2>
-    <ul class="deck" id="deck" tabindex="0" aria-labelledby="projects-title" aria-keyshortcuts="ArrowLeft ArrowRight">
-      <li class="project project--dackel" data-slot="left"
-          data-url="https://dackelapp.com/"
-          data-description="Un editor de Markdown nativo para Mac e iOS, pensado para científicos, estudiantes, profesionales y escritores creativos.">
-        <button class="project-card" type="button" aria-haspopup="dialog" aria-label="Dackel">
-          <img class="project-art" src="../assets/dackel-mascot.png" alt="" width="424" height="239" draggable="false">
-          <span class="project-caption"><span class="project-name">Dackel</span></span>
-        </button>
+  <main class="home shell">
+    <h1>Un estudio de apps independiente</h1>
+    <p class="tagline">Creamos herramientas que a nosotros mismos nos encanta usar.</p>
+    <ul class="apps" aria-label="Nuestras apps">
+      <li>
+        <a class="app" href="https://dackelapp.com/">
+          <img src="../assets/dackel-icon.png" alt="" width="36" height="36">
+          <span class="app-text"><span class="app-name">Dackel</span> <span class="app-about">Editor de Markdown para Mac, próximamente para iOS</span></span>
+        </a>
       </li>
-      <li class="project project--coral" data-slot="center">
-        <button class="project-card" type="button" aria-haspopup="dialog" aria-label="Tarjeta coral: próximamente">
-          <span class="project-caption"><span class="project-name">Próximamente</span></span>
-        </button>
-      </li>
-      <li class="project project--lilac" data-slot="right">
-        <button class="project-card" type="button" aria-haspopup="dialog" aria-label="Tarjeta lila: próximamente">
-          <span class="project-caption"><span class="project-name">Próximamente</span></span>
-        </button>
+      <li>
+        <a class="app" href="https://overkraft.com/">
+          <img src="../assets/overkraft-icon.png" alt="" width="36" height="36">
+          <span class="app-text"><span class="app-name">Overkraft</span> <span class="app-about">Planificador de entrenamiento de fuerza, próximamente para iPhone</span></span>
+        </a>
       </li>
     </ul>
-    <p class="sr-only" id="deck-status" aria-live="polite" data-template="En el centro: {name}"></p>
   </main>
 
   <footer class="footer shell" lang="es">
+    <p class="origin"><svg viewBox="0 0 24 32" width="12" height="16" fill="currentColor" aria-hidden="true" focusable="false"><polygon points="1,32 1,24 2,24 2,17 3,17 3.5,12 4,13 6,1 8,13 8.5,12 9,17 10,17 10,22 12,18 14,22 14,17 15,17 15.5,12 16,13 18,1 20,13 20.5,12 21,17 22,17 22,24 23,24 23,32"/></svg>Hecho en Colonia</p>
     <nav class="footer-nav" aria-label="Información legal">
       <a href="impressum.html">Aviso legal</a>
       <a href="datenschutz.html">Privacidad</a>
     </nav>
   </footer>
-
-  <dialog class="project-dialog" id="project-details" aria-labelledby="project-details-title" aria-describedby="project-details-copy">
-    <div class="project-flip">
-      <div class="project-flip-front" inert aria-hidden="true"></div>
-      <div class="project-flip-back">
-        <button class="project-close" id="project-close" type="button" aria-label="Cerrar"></button>
-        <div class="project-back-art" hidden><img alt="" draggable="false"></div>
-        <div class="project-back-copy">
-          <h2 id="project-details-title" tabindex="-1" autofocus></h2>
-          <p id="project-details-copy" hidden></p>
-          <a class="button" id="project-visit" hidden>Visitar Dackel</a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="../assets/site.js?v=9936fa2aac"></script>
 </body>
 </html>

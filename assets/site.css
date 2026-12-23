@@ -1,19 +1,27 @@
+/* Albert Sans, served from here so no visitor data goes to a font host.
+   License: albert-sans-license.txt */
+@font-face {
+  font-family: "Albert Sans";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("albert-sans.woff2") format("woff2");
+}
+
 /* Tokens */
 :root {
   color-scheme: light;
-  --page: #faf9f6;
-  --paper: #fffdfa;
-  --text: #232224;
-  --muted: #565058;
-  --accent: #6b3825;
-  --line: #d6d0c7;
-  --gutter: clamp(1.25rem, 6vw, 5rem);
-  --header-height: 4.75rem;
-  --footer-height: 3.5rem;
+  --page: #ffffff;
+  --text: #1d1b22;
+  --muted: #4b4853;
+  --line: #dddbe1;
+  --hover: #f4f3f6;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --header-height: 5.25rem;
+  --footer-height: 4.5rem;
   /* The visible height without the browser's toolbars. Safari sometimes reports 100svh
      as the whole screen, toolbar included, after a navigation; 100dvh stays right. */
   --viewport: min(100svh, 100dvh);
-  font-family: system-ui, sans-serif;
+  font-family: "Albert Sans", system-ui, sans-serif;
   background: var(--page);
   color: var(--text);
 }
@@ -28,28 +36,16 @@ body {
 }
 
 main { flex: 1; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { color: inherit; font: inherit; }
-[hidden] { display: none !important; }
+a, summary { -webkit-tap-highlight-color: transparent; }
 
-a:focus-visible, button:focus-visible, .deck:focus-visible {
-  outline: 2px solid var(--accent);
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid currentColor;
   outline-offset: 4px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Header */
 .shell {
-  width: min(69rem, calc(100% - var(--gutter) * 2));
+  width: min(80rem, calc(100% - var(--gutter) * 2));
   margin-inline: auto;
 }
 
@@ -60,14 +56,12 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   flex-wrap: wrap; /* Longer nav labels drop under the brand on narrow phones. */
   justify-content: space-between;
   column-gap: clamp(0.45rem, 1.25vw, 1rem);
-  border-bottom: 1px solid var(--line);
 }
 
 .brand {
   color: var(--text);
-  font-size: 1.2rem;
-  font-weight: 560;
-  letter-spacing: -0.045em;
+  font-size: 1.25rem;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -83,8 +77,8 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  color: var(--muted);
-  font-size: 0.875rem;
+  color: var(--text);
+  font-size: 1rem;
   text-decoration: none;
   text-underline-offset: 0.2em;
   white-space: nowrap;
@@ -92,11 +86,10 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
 
 .site-nav > a:hover,
 .site-nav > a[aria-current="page"] {
-  color: var(--text);
   text-decoration: underline;
 }
 
-/* Language picker: a quiet nav item that opens a small paper card. */
+/* Language picker: a quiet nav item that opens a small menu. */
 .lang-picker { position: relative; }
 
 .lang-picker summary {
@@ -120,9 +113,6 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   transition: rotate 180ms ease, margin 180ms ease;
 }
 
-.lang-picker summary:hover,
-.lang-picker[open] summary { color: var(--text); }
-
 .lang-picker[open] summary::after {
   margin-top: 0.2rem;
   rotate: 225deg;
@@ -138,8 +128,8 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   padding: 0.3rem;
   border: 1px solid var(--line);
   border-radius: 0.35rem;
-  background: var(--paper);
-  box-shadow: 0 12px 28px rgb(51 38 28 / 12%);
+  background: var(--page);
+  box-shadow: 0 12px 28px rgb(29 27 34 / 12%);
   list-style: none;
 }
 
@@ -150,12 +140,12 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   padding-inline: 0.55rem;
   border-radius: 0.2rem;
   color: var(--text);
-  font-size: 0.875rem;
+  font-size: 1rem;
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
 
-.lang-menu a:hover { background: var(--page); }
+.lang-menu a:hover { background: var(--hover); }
 .lang-menu a[aria-current] { text-decoration: underline; }
 
 .lang-menu a:focus-visible {
@@ -172,13 +162,26 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   }
 }
 
-/* Footer: the legal links, mirroring the header rule. */
+/* Footer: where we are, and the legal links. */
 .footer {
   display: flex;
   min-height: var(--footer-height);
   align-items: center;
-  justify-content: flex-end; /* Line up with the header nav on the right. */
-  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+/* The Cologne Cathedral glyph from the Dackel site. */
+.origin { margin: 0; }
+
+.origin svg {
+  width: 12px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: baseline;
 }
 
 .footer-nav {
@@ -190,8 +193,7 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  color: var(--muted);
-  font-size: 0.8125rem;
+  color: inherit;
   text-decoration: none;
   text-underline-offset: 0.2em;
 }
@@ -204,51 +206,38 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
 
 /* Text pages */
 .prose-page {
-  width: min(37rem, calc(100% - var(--gutter) * 2));
-  margin-inline: auto;
-  padding-block: clamp(3.25rem, 12vh, 7rem) 3rem;
+  padding-block: clamp(3rem, 12vh, 7rem) 3rem;
   overflow-wrap: anywhere;
 }
 
 .prose-page h1 {
   margin: 0 0 1.5rem;
-  font-size: clamp(2.5rem, 6vw, 4.25rem);
-  font-weight: 525;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 700;
   line-height: 1.06;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
+  hyphens: auto;
 }
 
 .prose-page h2 {
   margin: 1.65rem 0 0.4rem;
   font-size: 1.15rem;
-  font-weight: 570;
+  font-weight: 650;
 }
 
 .prose-page p,
 .prose-page address,
 .prose-page ul {
-  max-width: 39ch;
+  max-width: 36rem;
   margin: 0 0 0.9rem;
   color: var(--muted);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-style: normal;
-  line-height: 1.65;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .prose-page ul { padding-left: 1.2rem; }
-
-/* A quiet sign-off under the about text, with the Cologne Cathedral glyph from the Dackel site. */
-.prose-page .origin {
-  margin-top: 2rem;
-  font-size: 0.8125rem;
-}
-
-.prose-page .origin svg {
-  width: 12px;
-  height: 16px;
-  margin-right: 6px;
-  vertical-align: baseline;
-}
 
 .prose-page .legal-note {
   margin-top: 2.25rem;
@@ -262,354 +251,93 @@ a:focus-visible, button:focus-visible, .deck:focus-visible {
   text-underline-offset: 0.2em;
 }
 
-/* Deck */
+/* Home: who we are, then one line per app. The middle of the headline sits on the
+   golden section of the window, 38.2% from the top. The space left under the tagline
+   is split by the same ratio: 1.618 parts above the apps, 1 part below. */
 .home {
-  --card-width: clamp(13.25rem, min(26vw, calc(var(--viewport) * 0.4)), 18rem);
-  --card-ratio: calc(88 / 107);
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  --headline-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  --headline-lines: 1;
+  display: grid;
+  grid-template-rows: auto auto minmax(2rem, 1.618fr) auto minmax(1.25rem, 1fr);
+  padding-top: max(3rem, calc(var(--viewport) * 0.382 - var(--header-height) - var(--headline-size) * 1.04 * var(--headline-lines) / 2));
 }
 
-.deck {
-  --spread: min(calc(var(--card-width) + 1.25rem), max(0px, calc(50vw - var(--card-width) / 2 - 1rem)));
-  position: relative;
-  width: 100%;
-  height: max(calc(var(--viewport) - var(--header-height) - var(--footer-height)), calc(var(--card-width) / var(--card-ratio) + 9rem));
+@media (max-width: 40rem) {
+  .home { --headline-lines: 2; }
+}
+
+.home h1 {
+  margin: 0 0 1.25rem;
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.tagline {
+  max-width: 45rem;
   margin: 0;
-  padding: 0;
-  overflow: clip;
-  isolation: isolate;
-  list-style: none;
-  touch-action: pan-y;
-}
-
-.deck:focus-visible { outline-offset: -4px; }
-
-.project {
-  --slot-x: 0px;
-  --slot-y: 0px;
-  --slot-turn: 0deg;
-  --slot-scale: 1;
-  position: absolute;
-  z-index: 2;
-  top: calc(50% - 1.25rem);
-  left: 50%;
-  width: var(--card-width);
-  aspect-ratio: var(--card-ratio);
-  transform: translate(-50%, -50%)
-    translate(var(--slot-x), var(--slot-y))
-    rotate(var(--slot-turn))
-    scale(var(--slot-scale));
-}
-
-.project[data-slot="left"], .project[data-slot="right"] { z-index: 1; }
-.project[data-slot="left"] { --slot-x: calc(-1 * var(--spread)); }
-.project[data-slot="right"] { --slot-x: var(--spread); }
-.project.is-dragging { z-index: 3; }
-
-.project--dackel { --card: #f6c344; }
-.project--coral { --card: #f56e59; }
-.project--lilac { --card: #aa82f4; }
-
-/* Instant-photo card: a square colour panel with a caption strip below. */
-.project-card {
-  --photo-border: calc(var(--card-width) * 0.055);
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: end;
-  padding: var(--photo-border);
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  background: var(--paper);
-  box-shadow: 0 5px 14px rgb(51 38 28 / 8%);
-  color: var(--text);
-  text-align: left;
-  cursor: grab;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.project-card::before {
-  position: absolute;
-  z-index: -2;
-  inset: var(--photo-border) var(--photo-border) auto;
-  aspect-ratio: 1;
-  border-radius: 0.15rem;
-  background: var(--card);
-  content: "";
-  pointer-events: none;
-}
-
-.project-card:focus { outline: none; }
-
-.project-card:focus-visible:not([data-focus-return="pointer"]) .project-name {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-.project.is-dragging .project-card { cursor: grabbing; }
-.project-card.is-open { visibility: hidden; }
-
-.project-art {
-  position: absolute;
-  z-index: -1;
-  top: calc(var(--card-width) / 2);
-  left: 50%;
-  width: 73%;
-  height: 56%;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.project-caption {
-  width: 100%;
-  height: calc(var(--card-width) / var(--card-ratio) - var(--card-width));
-  padding-top: clamp(0.4rem, calc(var(--card-width) * 0.035), 0.65rem);
-}
-
-.project-name {
-  display: block;
-  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-  font-weight: 590;
-  line-height: 1.05;
-  letter-spacing: -0.055em;
-}
-
-/* Card back dialog */
-.project-dialog {
-  width: min(28rem, calc(100% - 2rem));
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  overflow: visible;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-}
-
-.project-dialog::backdrop {
-  background: rgb(34 30 35 / 28%);
-  opacity: 0;
-  transition: opacity 340ms ease-in-out;
-}
-
-.project-dialog.is-dimmed::backdrop { opacity: 1; }
-
-.project-flip {
-  position: relative;
-  display: grid;
-  transform: perspective(1200px) rotateY(180deg);
-  transform-style: preserve-3d;
-}
-
-.project-flip-front {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  backface-visibility: hidden;
-}
-
-.project-flip-front .project-card { transform-origin: top left; }
-
-.project-flip-back {
-  position: relative;
-  display: flex;
-  min-height: min(25rem, calc(var(--viewport) - 2rem));
-  max-height: calc(var(--viewport) - 2rem);
-  flex-direction: column;
-  gap: 1rem;
-  padding: clamp(1rem, 4vw, 1.4rem);
-  overflow-y: auto;
-  border: 1px solid var(--line);
-  border-radius: 0.35rem;
-  background: var(--paper);
-  box-shadow: 0 18px 46px rgb(36 27 29 / 18%);
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-}
-
-/* Close button: a drawn x in the card's top corner, over the colour panel. */
-.project-close {
-  position: absolute;
-  z-index: 1;
-  top: 0.35rem;
-  right: 0.35rem;
-  display: grid;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--text);
-  cursor: pointer;
-}
-
-.project-close::before,
-.project-close::after {
-  grid-area: 1 / 1;
-  width: 1.1rem;
-  height: 1.5px;
-  border-radius: 1px;
-  background: currentColor;
-  content: "";
-  rotate: 45deg;
-}
-
-.project-close::after { rotate: -45deg; }
-
-.project-close:hover { background: rgb(35 34 36 / 8%); }
-
-.project-back-art {
-  display: grid;
-  aspect-ratio: 16 / 9;
-  flex: 0 0 auto;
-  place-items: center;
-  border-radius: 0.15rem;
-  background: var(--card);
-}
-
-.project-back-art img {
-  width: min(76%, 19rem);
-  height: auto;
-  pointer-events: none;
-  -webkit-user-select: none;
-  user-select: none;
-}
-
-.project-back-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: start;
-  justify-content: center;
-}
-
-.project-back-copy h2 {
-  margin: 0;
-  font-size: 1.8rem;
-  font-weight: 560;
-  letter-spacing: -0.045em;
-}
-
-.project-back-copy h2:focus { outline: none; }
-
-.project-back-copy p {
-  margin: 0.4rem 0 0.9rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
   line-height: 1.5;
 }
 
-.button {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  padding: 0.45rem 1.05rem;
-  border: 1px solid var(--text);
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--paper);
-  font-size: 0.875rem;
-  text-decoration: none;
-  transition: background-color 150ms ease, border-color 150ms ease;
-}
-
-.button:hover {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-/* Small screens: the featured card sits on top of a loose stack. */
-@media (max-width: 38rem) {
-  :root { --header-height: 4.25rem; }
-
-  .home { --card-width: clamp(12rem, 69vw, 17rem); }
-
-  .project[data-slot="left"], .project[data-slot="right"] {
-    --slot-y: 0.6rem;
-    --slot-scale: 0.9;
-  }
-
-  /* The pile: the next card (right) lies directly under the top one, the previous
-     card (left) at the bottom. */
-  .project[data-slot="left"] { z-index: 0; }
-
-  .project[data-slot="left"] { --slot-turn: -5deg; }
-  .project[data-slot="right"] { --slot-turn: 5deg; }
-}
-
-/* Position dots under the phone stack; each one brings its card to the top. */
-.deck-dots {
-  position: absolute;
-  top: calc(50% - 1.25rem + var(--card-width) / var(--card-ratio) / 2 + 1.25rem);
-  left: 50%;
-  display: none;
-  translate: -50% 0;
-}
-
-.deck-dot {
+/* Icon, name and description share columns, so the descriptions line up. */
+.apps {
   display: grid;
-  width: 1.75rem;
-  height: 2.75rem;
+  grid-row: 4;
+  grid-template-columns: 2.25rem max-content auto;
+  justify-content: start;
+  column-gap: 0.875rem;
+  margin: 0;
   padding: 0;
-  place-items: center;
-  border: 0;
-  background: none;
-  cursor: pointer;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  list-style: none;
 }
 
-.deck-dot::before {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--line);
-  content: "";
-  transition: background-color 200ms ease, scale 200ms ease;
+.apps li, .app {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
 }
 
-.deck-dot[aria-current="true"]::before {
-  background: var(--text);
-  scale: 1.25;
+.app {
+  min-height: 3.5rem;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
 }
 
-@media (max-width: 38rem) {
-  .deck-dots { display: flex; }
+.app img {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 1px rgb(29 27 34 / 8%); /* Keeps pale icons from fading into the page. */
 }
 
-@media (max-width: 38rem) and (prefers-reduced-motion: no-preference) {
-  /* Fades the dots in when the window narrows into the stack layout. */
-  .deck-dots { animation: dots-in 400ms ease 150ms both; }
+.app-text { display: contents; }
+.app-name { font-weight: 600; }
 
-  @keyframes dots-in {
-    from { opacity: 0; }
+.app-about { color: var(--muted); }
+
+.app:hover .app-name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Small screens: the description goes under the name. */
+@media (max-width: 47.5rem) {
+  .apps { grid-template-columns: 2.25rem auto; }
+
+  .app {
+    padding-block: 0.625rem;
+    align-items: start;
   }
-}
 
-/* Entrance: the cards are dealt one at a time. */
-@media (prefers-reduced-motion: no-preference) {
-  .deck.is-entering .project {
-    animation: deal-card 440ms cubic-bezier(0.22, 0.68, 0.28, 1) calc(var(--entrance-order, 0) * 95ms) both;
-  }
-
-  .deck.is-entering .project:nth-child(2) { --entrance-order: 1; }
-  .deck.is-entering .project:nth-child(3) { --entrance-order: 2; }
-
-  @keyframes deal-card {
-    0% { opacity: 0; translate: 0 -32px; rotate: -4deg; }
-    80% { opacity: 1; translate: 0 2px; rotate: 0.3deg; }
-    100% { opacity: 1; translate: 0 0; rotate: 0deg; }
-  }
+  .app-text, .app-name, .app-about { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
