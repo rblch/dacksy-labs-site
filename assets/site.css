@@ -283,7 +283,8 @@ a:focus-visible, summary:focus-visible {
   line-height: 1.5;
 }
 
-/* Icon, name and description share columns, so the descriptions line up. */
+/* Icon, name and description share columns at every width, so the descriptions
+   line up; long ones wrap inside their own column. */
 .apps {
   display: grid;
   grid-row: 4;
@@ -305,6 +306,7 @@ a:focus-visible, summary:focus-visible {
 
 .app {
   min-height: 3.5rem;
+  padding-block: 0.375rem;
   align-items: center;
   color: var(--text);
   text-decoration: none;
@@ -321,23 +323,14 @@ a:focus-visible, summary:focus-visible {
 .app-text { display: contents; }
 .app-name { font-weight: 600; }
 
-.app-about { color: var(--muted); }
+.app-about {
+  color: var(--muted);
+  text-wrap: balance;
+}
 
 .app:hover .app-name {
   text-decoration: underline;
   text-underline-offset: 0.2em;
-}
-
-/* Small screens: the description goes under the name. */
-@media (max-width: 47.5rem) {
-  .apps { grid-template-columns: 2.25rem auto; }
-
-  .app {
-    padding-block: 0.625rem;
-    align-items: start;
-  }
-
-  .app-text, .app-name, .app-about { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
